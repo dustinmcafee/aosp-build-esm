@@ -97,13 +97,19 @@ fi
 
 # Build AOSP if requested
 if [ "$BUILD_ANDROID" = true ]; then
-    # Verify kernel exists
-    KERNEL_IMAGE="out/target/product/redfin/obj/KERNEL_OBJ/arch/arm64/boot/Image.lz4-dtb"
+    # Verify kernel exists (support both redfin and aosp_redfin)
+    KERNEL_IMAGE="out/target/product/${TARGET_PRODUCT}/obj/ESM_KERNEL/arch/arm64/boot/Image.lz4-dtb"
     if [ ! -f "$KERNEL_IMAGE" ]; then
-        echo ""
-        echo "ERROR: Kernel image not found at $KERNEL_IMAGE"
-        echo "Please build the kernel first with: ./build.sh -K"
-        exit 1
+        # Try alternate product name
+        KERNEL_IMAGE_ALT="out/target/product/redfin/obj/ESM_KERNEL/arch/arm64/boot/Image.lz4-dtb"
+        if [ -f "$KERNEL_IMAGE_ALT" ]; then
+            KERNEL_IMAGE="$KERNEL_IMAGE_ALT"
+        else
+            echo ""
+            echo "ERROR: Kernel image not found at $KERNEL_IMAGE"
+            echo "Please build the kernel first with: ./build.sh -K"
+            exit 1
+        fi
     fi
 
     echo ""
