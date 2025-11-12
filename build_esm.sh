@@ -82,6 +82,8 @@ if [ "$BUILD_KERNEL" = true ]; then
     echo "Step 1: Building ESM Kernel"
     echo "========================================="
 
+    rm -r out/target/product/aosp_redfin/obj/ESM_KERNEL || true
+
     bash device/google/redfin/build_esm_kernel.sh
 
     if [ $? -ne 0 ]; then
